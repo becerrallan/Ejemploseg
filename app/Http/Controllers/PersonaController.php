@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Persona;
+use App\Models\Interes;
 use Illuminate\Http\Request;
 
 class PersonaController extends Controller
@@ -31,7 +32,7 @@ class PersonaController extends Controller
     {
         $request->validate([
             'nombre' => 'required|string|max:255',
-            'email' => 'required|email|unique:personas,email',
+            'email' => 'required|email|unique:personas',
             'intereses' => 'array',
         ]);
 
@@ -41,7 +42,8 @@ class PersonaController extends Controller
             $persona->intereses()->attach($request->intereses);
         }
 
-        return redirect()->route('personas.create')->with('success', 'Persona creada exitosamente.');
+        return redirect()->route('personas.create')
+            ->with('success', 'Persona creada exitosamente.');
     }
 
     /**

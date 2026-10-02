@@ -4,6 +4,13 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+    --color-aurora-bg: #0F172A;
+    --color-aurora-card: #1E293B;
+    --color-aurora-primary: #6366F1;
+    --color-aurora-secondary: #A855F7;
+    --color-aurora-text: #F8FAFC;
+    --color-aurora-muted: #94A3B8;
+    --color-aurora-border: #334155;
 }

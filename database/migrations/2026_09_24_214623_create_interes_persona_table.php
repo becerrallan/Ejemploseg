@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('interes_persona', function (Blueprint $table) {
             $table->id();
             $table->foreignId('persona_id')->constrained('personas')->onDelete('cascade');
-            $table->foreignId('interes_id')->constrained('interes')->onDelete('cascade');
+            $table->foreignId('interes_id')->constrained('intereses')->onDelete('cascade');
             $table->timestamps();
-    });
+        });
     }
 
     /**
