@@ -1,58 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# EjemploSeg — Laravel Auth & CRUD App
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Materia: Lenguajes de Programación (Ingeniería en Ciencias de la Computación — UEES) | Periodo: 2026-2 | Estado: Completado
 
-## About Laravel
+Aplicación web full-stack desarrollada con **PHP 8.3+**, **Laravel 13**, **Laravel Fortify** y **Tailwind CSS v4**, que implementa autenticación segura de usuarios, rutas protegidas mediante *middleware*, un panel de control con métricas en tiempo real y gestión relacional muchos-a-muchos (**Personas ↔ Intereses**) usando Eloquent ORM y vistas Blade.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> **Portafolio principal:** [https://becerrallan.github.io](https://becerrallan.github.io)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Capturas / Demo
 
-## Learning Laravel
+![Panel Principal — EjemploSeg](docs/screenshots/main.png)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Funcionalidad
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- [x] Inicialización del proyecto con Laravel 13, Fortify, Vite y Tailwind CSS v4 ([Commit `a1e38b7`](https://github.com/becerrallan/Ejemploseg/commit/a1e38b7c046ff619c4c9b826914e6c336614b3ac))
+- [x] Migraciones relacionales (`users`, `personas`, `intereses`, tabla pivote `interes_persona`, 2FA y passkeys), modelos Eloquent con relación `belongsToMany` y controladores de recursos ([Commit `efd1381`](https://github.com/becerrallan/Ejemploseg/commit/efd1381fb8d630bf25184585f2cb1c64bb733e9e))
+- [x] Vistas Blade con plantilla maestra (`plantilla.blade.php`), navegación, barra lateral, pantallas de autenticación (`login` / `register`) y formularios de creación de Personas e Intereses ([Commit `fe7890e`](https://github.com/becerrallan/Ejemploseg/commit/fe7890e817f4ef15a584218ba3683238a9342940))
+- [x] Integración final del Panel Principal (`DashboardController`) con conteo de registros, módulo de listado de usuarios (`UserController`) y protección completa de rutas bajo `middleware(['auth'])` ([Commit `2d6f75b`](https://github.com/becerrallan/Ejemploseg/commit/2d6f75b5453eaecb03e4d2d7deaf9fc5b8470f44))
 
-## Agentic Development
+### Arquitectura MVC y Rutas Protegidas (`routes/web.php`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Ruta | Controlador | Descripción |
+|---|---|---|
+| `GET /` | Vista `welcome` | Página de bienvenida y acceso a inicio de sesión / registro. |
+| `GET /dashboard` *(auth)* | `DashboardController@index` | Panel principal con métricas totales de Personas, Intereses y Usuarios. |
+| `personas.*` *(auth)* | `PersonaController` | Registro de personas con validación de correo único y asignación múltiple de intereses (`attach`). |
+| `intereses.*` *(auth)* | `InteresController` | Creación y validación de categorías de intereses con descripción opcional. |
+| `GET /usuarios` *(auth)* | `UserController@index` | Vista administrativa con el listado de usuarios registrados en el sistema. |
 
+---
+
+## Tecnologías
+
+`PHP 8.3+` | `Laravel 13` | `Laravel Fortify` | `Eloquent ORM` | `Blade` | `Tailwind CSS v4` | `Vite` | `SQLite / SQL`
+
+---
+
+## Ejecución
+
+### Requisitos previos
+- **PHP >= 8.3** y **Composer**
+- **Node.js >= 20** y **npm**
+
+### Pasos para ejecutar localmente
 ```bash
-composer require laravel/boost --dev
+# 1. Clonar el repositorio
+git clone https://github.com/becerrallan/Ejemploseg.git
+cd Ejemploseg
 
-php artisan boost:install
+# 2. Instalar dependencias, generar .env / APP_KEY, migrar BD y compilar assets
+composer run setup
+
+# 3. Iniciar servidor de desarrollo Laravel + Vite
+php artisan serve
+# En otra terminal (si necesitas recarga en vivo de Tailwind/Vite):
+npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Abrir en el navegador: **http://127.0.0.1:8000** (crear cuenta en `/register` o iniciar sesión en `/login` para acceder a `/dashboard`).
 
-## Contributing
+### Ejecutar pruebas
+```bash
+composer test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Métricas de Progreso
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Indicador | Valor |
+|---|---|
+| Commits totales | 5 |
+| Issues/PRs fusionados | 0 (desarrollo incremental por sesiones de clase) |
+| Cobertura de pruebas | Suite base de PHPUnit / Artisan (`composer test`) y verificación manual de rutas protegidas |
+| Última actualización | 2026-12-17 |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Reflexión y Aprendizajes
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Habilidades desarrolladas:** Construcción de aplicaciones web seguras siguiendo el patrón MVC en Laravel, diseño de migraciones y relaciones muchos-a-muchos en Eloquent ORM, protección de rutas con *middleware* de autenticación (`Laravel Fortify`) y maquetación modular con Blade y Tailwind CSS v4.
+- **Qué funcionó bien:** La separación clara entre migraciones, modelos (`Persona`, `Interes`, `User`), controladores y layouts reutilizables de Blade permitió levantar rápidamente un panel coherente con métricas y formularios validados.
+- **Qué se podría mejorar:** Completar los métodos `index`, `edit`, `update` y `destroy` de `PersonaController` e `InteresController`, corregir el nombre de tabla en `down()` de la migración `create_interes_table.php` (`interes` → `intereses`) y añadir pruebas de *Feature* para el flujo de autenticación y creación de registros.
+- **Conceptos clave aplicados de la materia:** Arquitectura MVC, tipado y programación orientada a objetos en PHP moderno, mapeo objeto-relacional (ORM), validación de entradas del lado del servidor y control de acceso mediante *middleware*.
