@@ -12,6 +12,8 @@ Aplicación web full-stack desarrollada con **PHP 8.3+**, **Laravel 13**, **Lara
 
 ![Panel Principal — EjemploSeg](docs/screenshots/main.png)
 
+![Registro de Persona y asignación de intereses](docs/screenshots/registro-persona.png)
+
 ---
 
 ## Funcionalidad
@@ -73,8 +75,8 @@ composer test
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 5 |
-| Issues/PRs fusionados | 0 (desarrollo incremental por sesiones de clase) |
+| Commits totales | 6 |
+| Issues/PRs fusionados | 0 / 1 (PR pendiente en `docs/capturas-modulos`) |
 | Cobertura de pruebas | Suite base de PHPUnit / Artisan (`composer test`) y verificación manual de rutas protegidas |
 | Última actualización | 2026-12-17 |
 
